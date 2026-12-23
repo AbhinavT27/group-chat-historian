@@ -1,4 +1,4 @@
-import json, subprocess, sys, tempfile, unittest
+import csv, json, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -6,6 +6,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import parse_export as pe  # noqa: E402
 import historian  # noqa: E402
 import validate_report as vr  # noqa: E402
+import exports  # noqa: E402
 
 SAMPLES = ROOT / "samples"
 
@@ -177,6 +178,63 @@ class Validator(unittest.TestCase):
         self.assertNotIn("[#", noexp)
         prof = (d / "profiling.md").read_text().lower()
         self.assertIn("won't rank", prof)
+
+
+class Exports(unittest.TestCase):
+    def test_demo_writes_timeline_and_ledger(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "historian.py"), "--demo"],
+                               cwd=d, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            last = r.stdout.strip().splitlines()[-1]
+            self.assertTrue(last.startswith("Export: .historian/timeline.html"), last)
+            tl = Path(d, ".historian", "timeline.html").read_text(encoding="utf-8")
+            self.assertTrue(tl.startswith("<!DOCTYPE html>"))
+            self.assertIn('id="q"', tl)
+            self.assertNotIn("http://", tl); self.assertNotIn("https://", tl)  # self-contained, no network
+            for t in exports.TYPES:
+                self.assertIn(f'value="{t}"', tl)
+            self.assertIn("[#15]", tl)
+            leads = json.loads(Path(d, ".historian", "leads.json").read_text(encoding="utf-8"))
+            with open(Path(d, ".historian", "ledger.csv"), newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(list(rows[0].keys()), exports.LEDGER_FIELDS)
+            n_debts = sum(len(e["debtors"]) or 1 if e["type"] == "split" else 1 for e in leads["ledger"])
+            self.assertEqual(len(rows), n_debts + len(leads["bets"]) + len(leads["promises"]))
+            jay = [r for r in rows if r["type"] == "debt" and r["who"] == "Jay" and r["to_whom"] == "Nina"][0]
+            self.assertEqual((jay["amount"], jay["receipt"]), ("96.0", "#17"))
+            bet = [r for r in rows if r["type"] == "bet" and r["receipt"].startswith("#23")][0]
+            self.assertEqual((bet["who"], bet["to_whom"], bet["amount"], bet["status"]), ("Leo", "Marcus", "10.0", "open"))
+            drive = [r for r in rows if r["type"] == "promise" and r["receipt"] == "#15"][0]
+            self.assertEqual(drive["status"], "took it back (#44)")
+
+    def test_html_escapes_chat_text(self):
+        d = pe.parse_file(write("Ann: I'll bring <script>alert(1)</script> snacks\nBo: decided: <b>sat</b>\n"))
+        page = exports.render_timeline(historian.build(d), d["messages"])
+        self.assertNotIn("<script>alert", page)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
+        self.assertNotIn("<b>sat</b>", page)
+
+    def test_phone_numbers_and_emails_masked_in_exports(self):
+        chat = ("Ann: I'll drive, call me at +1 (949) 555-0143 or ann.lee@example.com\n"
+                "Bo: I paid $40 for gas, split 2 ways. bo@mail.co or 949.555.0199\nAnn: sent\n")
+        d = pe.parse_file(write(chat))
+        res = historian.build(d)
+        with tempfile.TemporaryDirectory() as tmp:
+            tl, lg = exports.write_exports(res, d["messages"], tmp)
+            for text in (tl.read_text(encoding="utf-8"), lg.read_text(encoding="utf-8")):
+                self.assertNotIn("555-0143", text); self.assertNotIn("555.0199", text)
+                self.assertNotIn("example.com", text); self.assertNotIn("bo@mail.co", text)
+                self.assertNotIn("0143", text); self.assertNotIn("0199", text)
+                self.assertFalse(vr.EMAIL.search(text))
+                self.assertIn("[phone masked]", text)
+        self.assertEqual(exports.redact("check-in 2026-12-05 at 3pm, $480"), "check-in 2026-12-05 at 3pm, $480")
+
+    def test_saved_line_passes_validator(self):
+        text = ('Jay did: "I\'ll drive, my car fits 5" [#15].\n'
+                "📎 Saved: .historian/timeline.html (searchable timeline) + .historian/ledger.csv (bets, debts, promises)")
+        res = vr.run_checks(text, parsed("cabin-trip-whatsapp.txt")["messages"], None, "question")
+        self.assertEqual([r for r in res if not r[1]], [])
 
 
 if __name__ == "__main__":

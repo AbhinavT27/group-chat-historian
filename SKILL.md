@@ -24,7 +24,7 @@ If they haven't attached anything yet, tell them how to export, in one short mes
 
 ```bash
 python3 scripts/parse_export.py <their file>      # writes .historian/messages.json
-python3 scripts/historian.py                       # writes .historian/leads.json, prints a digest
+python3 scripts/historian.py                       # writes .historian/leads.json (+ timeline.html, ledger.csv), prints a digest
 ```
 
 `parse_export.py` numbers every real message (#1, #2, ...), drops system lines ("added", "image omitted", "deleted") and masks phone numbers. If it can't read the file, tell the user what it said and ask for a WhatsApp .txt, a Telegram JSON or a paste.
@@ -70,6 +70,8 @@ Up to 3 repeated bits with one receipt each. Only jokes the group is in on: neve
 Questions nobody answered and decisions nobody made, each with a receipt and, if the chat answers it somewhere else, that receipt too (for example "who's bringing a speaker" [#51]: Sofia said she would [#28]).
 
 Last line: "Receipts are message numbers from your export. Nothing here was checked outside the chat."
+
+Then, in both modes, one line at the very end: "📎 Saved: `.historian/timeline.html` (searchable timeline with receipts) + `.historian/ledger.csv` (bets, debts, promises). Both stay on your computer, with phone numbers and emails masked." (`historian.py` writes them on every run; the line does not count toward question mode's 5 lines; skip it if you numbered by hand.)
 
 ## 4. Receipts rules (the validator checks these)
 

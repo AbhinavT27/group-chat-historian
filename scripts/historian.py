@@ -3,6 +3,7 @@
 
 Usage:
   python3 scripts/historian.py .historian/messages.json            # writes .historian/leads.json, prints a digest
+                                                                   # + .historian/timeline.html and .historian/ledger.csv
   python3 scripts/historian.py .historian/messages.json --ask "drive"   # every message about a word, with ids
   python3 scripts/historian.py --demo
 
@@ -241,6 +242,10 @@ def main(argv=None):
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     print(digest(res))
     print(f"Leads saved to {out}")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from exports import write_exports
+    tl, lg = write_exports(res, data["messages"], out.parent, data.get("chat_name") or "your group chat")
+    print(f"Export: {tl} (searchable timeline) + {lg} (bets, debts, promises)")
     return 0
 
 

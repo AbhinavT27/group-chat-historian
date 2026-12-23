@@ -61,6 +61,7 @@ who said they'd drive?? and did jay ever pay nina back
 - **💸 Who owes who:** only explicit money from the chat (splits, IOUs, lost bets), with the math.
 - **🎲 Bets, 😂 running jokes, ❓ still open.**
 - **Question mode:** ask one thing and get the answer, the quote and anything later that changed it, in 5 lines.
+- **📎 Two files you keep:** `.historian/timeline.html`, a searchable timeline (decisions, dates, promises, bets, debts, jokes, each with its quoted receipt), and `.historian/ledger.csv`, every bet, debt and promise with its status and message number. Phone numbers and emails are masked.
 
 ## Examples
 
@@ -97,6 +98,7 @@ python3 scripts/validate_report.py tests/runs/demo.md --messages tests/runs/demo
 SKILL.md                         the skill (instructions Claude follows)
 scripts/parse_export.py          WhatsApp (iPhone + Android), Telegram JSON, pasted text -> numbered messages
 scripts/historian.py             finds promises, take-backs, splits, IOUs, bets, decisions, dates, jokes
+scripts/exports.py               writes the searchable timeline.html and ledger.csv
 scripts/validate_report.py       checks every receipt and quote
 references/no-profiling.md       phrases it never uses about people
 samples/                         4 made-up chats (WhatsApp iPhone, WhatsApp Android, Telegram, paste)
