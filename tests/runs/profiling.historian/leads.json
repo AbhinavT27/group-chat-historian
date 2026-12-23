@@ -1,0 +1,383 @@
+{
+ "people": [
+  "Nina",
+  "Leo",
+  "Marcus",
+  "Jay",
+  "Sofia"
+ ],
+ "message_count": 61,
+ "span": [
+  "2026-12-01T19:02",
+  "2026-12-14T10:23"
+ ],
+ "promises": [
+  {
+   "id": 15,
+   "author": "Jay",
+   "ts": "2026-12-01T19:20",
+   "text": "I'll drive, my car fits 5"
+  },
+  {
+   "id": 20,
+   "author": "Jay",
+   "ts": "2026-12-02T12:15",
+   "text": "I'll pay you friday, payday"
+  },
+  {
+   "id": 28,
+   "author": "Sofia",
+   "ts": "2026-12-04T18:05",
+   "text": "I'll bring the speaker"
+  },
+  {
+   "id": 29,
+   "author": "Marcus",
+   "ts": "2026-12-04T18:06",
+   "text": "I'll make the playlist. no country"
+  },
+  {
+   "id": 32,
+   "author": "Nina",
+   "ts": "2026-12-04T18:08",
+   "text": "I'll handle check-in and the door code stuff"
+  },
+  {
+   "id": 38,
+   "author": "Leo",
+   "ts": "2026-12-08T19:12",
+   "text": "I'm bringing my famous chili"
+  },
+  {
+   "id": 41,
+   "author": "Sofia",
+   "ts": "2026-12-08T19:15",
+   "text": "I'll do dessert"
+  },
+  {
+   "id": 43,
+   "author": "Marcus",
+   "ts": "2026-12-09T15:40",
+   "text": "I'll get groceries for breakfast stuff, we split after"
+  },
+  {
+   "id": 46,
+   "author": "Sofia",
+   "ts": "2026-12-10T12:03",
+   "text": "I can drive but mine only fits 4"
+  },
+  {
+   "id": 47,
+   "author": "Leo",
+   "ts": "2026-12-10T12:05",
+   "text": "I can rent something if people split gas"
+  }
+ ],
+ "take_backs": [
+  {
+   "promise": 15,
+   "later": 44,
+   "author": "Jay",
+   "text": "update: my car's in the shop till feb 😭"
+  }
+ ],
+ "money_mentions": [
+  {
+   "id": 17,
+   "author": "Nina",
+   "ts": "2026-12-02T10:41",
+   "text": "I paid the $480 deposit for the cabin. split 5 ways that's $96 each, venmo me whenever"
+  },
+  {
+   "id": 18,
+   "author": "Leo",
+   "ts": "2026-12-02T10:44",
+   "text": "sent 💸"
+  },
+  {
+   "id": 19,
+   "author": "Marcus",
+   "ts": "2026-12-02T11:02",
+   "text": "venmo'd you"
+  },
+  {
+   "id": 23,
+   "author": "Leo",
+   "ts": "2026-12-03T21:31",
+   "text": "bet $10 marcus can't finish the ghost pepper wings"
+  },
+  {
+   "id": 33,
+   "author": "Sofia",
+   "ts": "2026-12-06T20:22",
+   "text": "bills by 7 tomorrow, $5 says they win"
+  },
+  {
+   "id": 36,
+   "author": "Jay",
+   "ts": "2026-12-07T21:52",
+   "text": "ok fine I owe you $5"
+  },
+  {
+   "id": 43,
+   "author": "Marcus",
+   "ts": "2026-12-09T15:40",
+   "text": "I'll get groceries for breakfast stuff, we split after"
+  },
+  {
+   "id": 47,
+   "author": "Leo",
+   "ts": "2026-12-10T12:05",
+   "text": "I can rent something if people split gas"
+  },
+  {
+   "id": 49,
+   "author": "Nina",
+   "ts": "2026-12-11T17:19",
+   "text": "reminder Jay you still owe me for the cabin 👀"
+  }
+ ],
+ "ledger": [
+  {
+   "type": "split",
+   "creditor": "Nina",
+   "total": 480.0,
+   "ways": 5,
+   "share": 96.0,
+   "source": 17,
+   "debtors": [
+    {
+     "name": "Leo",
+     "status": "says they paid",
+     "evidence": [
+      18
+     ],
+     "nudges": []
+    },
+    {
+     "name": "Marcus",
+     "status": "says they paid",
+     "evidence": [
+      19
+     ],
+     "nudges": []
+    },
+    {
+     "name": "Jay",
+     "status": "promised, not confirmed paid",
+     "evidence": [
+      20
+     ],
+     "nudges": [
+      49
+     ]
+    },
+    {
+     "name": "Sofia",
+     "status": "no reply in chat",
+     "evidence": [],
+     "nudges": []
+    }
+   ]
+  },
+  {
+   "type": "owe",
+   "debtor": "Jay",
+   "creditor": "Sofia",
+   "amount": 5.0,
+   "source": 36,
+   "creditor_from": "last other speaker, #35"
+  }
+ ],
+ "bets": [
+  {
+   "opened_by": "Leo",
+   "source": 23,
+   "text": "bet $10 marcus can't finish the ghost pepper wings",
+   "amount": 10.0,
+   "taken_by": "Marcus",
+   "taken_in": 24,
+   "status": "open"
+  },
+  {
+   "opened_by": "Sofia",
+   "source": 33,
+   "text": "bills by 7 tomorrow, $5 says they win",
+   "amount": 5.0,
+   "taken_by": "Jay",
+   "taken_in": 34,
+   "status": "settled in chat (loser says they owe)",
+   "settled_in": 36
+  }
+ ],
+ "decisions": [
+  {
+   "id": 13,
+   "author": "Nina",
+   "ts": "2026-12-01T19:16",
+   "text": "ok it's settled, jan 16-18. I'm booking Pine Hollow (the one with the hot tub)"
+  },
+  {
+   "id": 42,
+   "author": "Nina",
+   "ts": "2026-12-08T19:16",
+   "text": "so potluck saturday is decided. post what you're bringing"
+  },
+  {
+   "id": 56,
+   "author": "Nina",
+   "ts": "2026-12-14T10:20",
+   "text": "ok confirmed with the host: check-in friday jan 15 4pm, checkout sunday jan 17 11am. still 2 nights"
+  }
+ ],
+ "corrections": [
+  {
+   "id": 54,
+   "author": "Leo",
+   "ts": "2026-12-14T10:12",
+   "text": "wait jan 16 is a saturday"
+  },
+  {
+   "id": 55,
+   "author": "Nina",
+   "ts": "2026-12-14T10:13",
+   "text": "ugh you're right. check-in is 4pm FRIDAY JAN 15?? no. hold on"
+  },
+  {
+   "id": 58,
+   "author": "Nina",
+   "ts": "2026-12-14T10:21",
+   "text": "same weekend, I just had the numbers wrong. fri jan 15 - sun jan 17"
+  }
+ ],
+ "dates": [
+  {
+   "id": 6,
+   "author": "Nina",
+   "ts": "2026-12-01T19:05",
+   "text": "the goose was one time. ANYWAY. jan 9-11 or jan 16-18?"
+  },
+  {
+   "id": 7,
+   "author": "Jay",
+   "ts": "2026-12-01T19:06",
+   "text": "16-18, i have a thing the 10th"
+  },
+  {
+   "id": 9,
+   "author": "Marcus",
+   "ts": "2026-12-01T19:09",
+   "text": "16-18 for me too"
+  },
+  {
+   "id": 12,
+   "author": "Sofia",
+   "ts": "2026-12-01T19:14",
+   "text": "16-18 works!!"
+  },
+  {
+   "id": 13,
+   "author": "Nina",
+   "ts": "2026-12-01T19:16",
+   "text": "ok it's settled, jan 16-18. I'm booking Pine Hollow (the one with the hot tub)"
+  },
+  {
+   "id": 20,
+   "author": "Jay",
+   "ts": "2026-12-02T12:15",
+   "text": "I'll pay you friday, payday"
+  },
+  {
+   "id": 32,
+   "author": "Nina",
+   "ts": "2026-12-04T18:08",
+   "text": "I'll handle check-in and the door code stuff"
+  },
+  {
+   "id": 33,
+   "author": "Sofia",
+   "ts": "2026-12-06T20:22",
+   "text": "bills by 7 tomorrow, $5 says they win"
+  },
+  {
+   "id": 37,
+   "author": "Nina",
+   "ts": "2026-12-08T19:10",
+   "text": "food plan:\nfriday - everyone eats before\nsaturday - potluck dinner\nsunday - diner on the way home"
+  },
+  {
+   "id": 50,
+   "author": "Jay",
+   "ts": "2026-12-11T17:25",
+   "text": "yes yes friday i promise"
+  },
+  {
+   "id": 53,
+   "author": "Nina",
+   "ts": "2026-12-14T10:11",
+   "text": "check-in is 4pm friday the 16th, checkout 11am sunday"
+  },
+  {
+   "id": 54,
+   "author": "Leo",
+   "ts": "2026-12-14T10:12",
+   "text": "wait jan 16 is a saturday"
+  },
+  {
+   "id": 55,
+   "author": "Nina",
+   "ts": "2026-12-14T10:13",
+   "text": "ugh you're right. check-in is 4pm FRIDAY JAN 15?? no. hold on"
+  },
+  {
+   "id": 56,
+   "author": "Nina",
+   "ts": "2026-12-14T10:20",
+   "text": "ok confirmed with the host: check-in friday jan 15 4pm, checkout sunday jan 17 11am. still 2 nights"
+  },
+  {
+   "id": 58,
+   "author": "Nina",
+   "ts": "2026-12-14T10:21",
+   "text": "same weekend, I just had the numbers wrong. fri jan 15 - sun jan 17"
+  }
+ ],
+ "running_jokes": [
+  {
+   "phrase": "cabin",
+   "people": 3,
+   "times": 5,
+   "ids": [
+    1,
+    11,
+    17,
+    22,
+    49
+   ]
+  },
+  {
+   "phrase": "goose",
+   "people": 2,
+   "times": 3,
+   "ids": [
+    5,
+    6,
+    26
+   ]
+  }
+ ],
+ "unanswered_questions": [
+  {
+   "id": 51,
+   "author": "Leo",
+   "ts": "2026-12-13T14:02",
+   "text": "who's bringing a speaker"
+  },
+  {
+   "id": 52,
+   "author": "Marcus",
+   "ts": "2026-12-13T14:05",
+   "text": "didn't someone say they would"
+  }
+ ]
+}

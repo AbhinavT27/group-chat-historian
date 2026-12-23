@@ -1,0 +1,87 @@
+{
+ "people": [
+  "Ama",
+  "Ben",
+  "+1 •••-•••-0143"
+ ],
+ "message_count": 11,
+ "span": [
+  "2026-11-14T18:03",
+  "2026-11-17T09:02"
+ ],
+ "promises": [
+  {
+   "id": 2,
+   "author": "Ben",
+   "ts": "2026-11-14T18:05",
+   "text": "I'll take the parser"
+  },
+  {
+   "id": 3,
+   "author": "+1 •••-•••-0143",
+   "ts": "2026-11-14T18:06",
+   "text": "I can do the tests"
+  },
+  {
+   "id": 8,
+   "author": "Ben",
+   "ts": "2026-11-16T21:40",
+   "text": "actually I can't do the parser, I have two midterms this week"
+  }
+ ],
+ "take_backs": [
+  {
+   "promise": 2,
+   "later": 8,
+   "author": "Ben",
+   "text": "actually I can't do the parser, I have two midterms this week"
+  }
+ ],
+ "money_mentions": [],
+ "ledger": [],
+ "bets": [],
+ "decisions": [
+  {
+   "id": 6,
+   "author": "Ama",
+   "ts": "2026-11-14T18:09",
+   "text": "ok Ama = writeup. decided: Ben parser, Dev tests, me writeup"
+  }
+ ],
+ "corrections": [],
+ "dates": [
+  {
+   "id": 7,
+   "author": "Ama",
+   "ts": "2026-11-14T18:12",
+   "text": "due friday 11/20 at 11:59pm"
+  }
+ ],
+ "running_jokes": [
+  {
+   "phrase": "parser",
+   "people": 2,
+   "times": 4,
+   "ids": [
+    2,
+    6,
+    8,
+    10
+   ]
+  }
+ ],
+ "unanswered_questions": [
+  {
+   "id": 9,
+   "author": "Ben",
+   "ts": "2026-11-16T21:41",
+   "text": "can someone swap with me"
+  },
+  {
+   "id": 10,
+   "author": "Ama",
+   "ts": "2026-11-16T22:15",
+   "text": "who wants the parser?"
+  }
+ ]
+}

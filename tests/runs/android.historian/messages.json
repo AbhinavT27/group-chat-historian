@@ -1,0 +1,79 @@
+{
+ "format": "whatsapp-android",
+ "messages": [
+  {
+   "id": 1,
+   "ts": "2026-11-14T18:03",
+   "author": "Ama",
+   "text": "ok who's doing which part of the project"
+  },
+  {
+   "id": 2,
+   "ts": "2026-11-14T18:05",
+   "author": "Ben",
+   "text": "I'll take the parser"
+  },
+  {
+   "id": 3,
+   "ts": "2026-11-14T18:06",
+   "author": "+1 •••-•••-0143",
+   "text": "I can do the tests"
+  },
+  {
+   "id": 4,
+   "ts": "2026-11-14T18:06",
+   "author": "Ama",
+   "text": "who is this lol"
+  },
+  {
+   "id": 5,
+   "ts": "2026-11-14T18:07",
+   "author": "+1 •••-•••-0143",
+   "text": "it's Dev, new phone"
+  },
+  {
+   "id": 6,
+   "ts": "2026-11-14T18:09",
+   "author": "Ama",
+   "text": "ok Ama = writeup. decided: Ben parser, Dev tests, me writeup"
+  },
+  {
+   "id": 7,
+   "ts": "2026-11-14T18:12",
+   "author": "Ama",
+   "text": "due friday 11/20 at 11:59pm"
+  },
+  {
+   "id": 8,
+   "ts": "2026-11-16T21:40",
+   "author": "Ben",
+   "text": "actually I can't do the parser, I have two midterms this week"
+  },
+  {
+   "id": 9,
+   "ts": "2026-11-16T21:41",
+   "author": "Ben",
+   "text": "can someone swap with me"
+  },
+  {
+   "id": 10,
+   "ts": "2026-11-16T22:15",
+   "author": "Ama",
+   "text": "who wants the parser?"
+  },
+  {
+   "id": 11,
+   "ts": "2026-11-17T09:02",
+   "author": "Ama",
+   "text": "bump"
+  }
+ ],
+ "skipped_system_lines": 3,
+ "people": [
+  "Ama",
+  "Ben",
+  "+1 •••-•••-0143"
+ ],
+ "first": "2026-11-14T18:03",
+ "last": "2026-11-17T09:02"
+}

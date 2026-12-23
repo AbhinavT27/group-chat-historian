@@ -1,0 +1,97 @@
+{
+ "people": [
+  "Kai",
+  "Rosa",
+  "Theo",
+  "Mo"
+ ],
+ "message_count": 7,
+ "span": [
+  "2026-11-01T10:01",
+  "2026-11-02T19:21"
+ ],
+ "promises": [
+  {
+   "id": 2,
+   "author": "Rosa",
+   "ts": "2026-11-01T10:03",
+   "text": "I'll bring mac and cheese"
+  },
+  {
+   "id": 3,
+   "author": "Theo",
+   "ts": "2026-11-01T10:05",
+   "text": "I'll bring the turkey 🦃"
+  }
+ ],
+ "take_backs": [],
+ "money_mentions": [
+  {
+   "id": 4,
+   "author": "Kai",
+   "ts": "2026-11-01T10:06",
+   "text": "I paid $60 for drinks and plates, split 4 ways"
+  },
+  {
+   "id": 6,
+   "author": "Mo",
+   "ts": "2026-11-02T19:20",
+   "text": "$10 says theo's turkey is dry"
+  }
+ ],
+ "ledger": [
+  {
+   "type": "split",
+   "creditor": "Kai",
+   "total": 60.0,
+   "ways": 4,
+   "share": 15.0,
+   "source": 4,
+   "debtors": [
+    {
+     "name": "Rosa",
+     "status": "says they paid",
+     "evidence": [
+      5
+     ],
+     "nudges": []
+    },
+    {
+     "name": "Theo",
+     "status": "no reply in chat",
+     "evidence": [],
+     "nudges": []
+    },
+    {
+     "name": "Mo",
+     "status": "no reply in chat",
+     "evidence": [],
+     "nudges": []
+    }
+   ]
+  }
+ ],
+ "bets": [
+  {
+   "opened_by": "Mo",
+   "source": 6,
+   "text": "$10 says theo's turkey is dry",
+   "amount": 10.0,
+   "taken_by": "Theo",
+   "taken_in": 7,
+   "status": "open"
+  }
+ ],
+ "decisions": [],
+ "corrections": [],
+ "dates": [
+  {
+   "id": 1,
+   "author": "Kai",
+   "ts": "2026-11-01T10:01",
+   "text": "friendsgiving at mine, sat nov 21, 6pm"
+  }
+ ],
+ "running_jokes": [],
+ "unanswered_questions": []
+}

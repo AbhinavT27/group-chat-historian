@@ -1,0 +1,56 @@
+{
+ "format": "telegram-json",
+ "messages": [
+  {
+   "id": 1,
+   "ts": "2026-11-01T10:01",
+   "author": "Kai",
+   "text": "friendsgiving at mine, sat nov 21, 6pm"
+  },
+  {
+   "id": 2,
+   "ts": "2026-11-01T10:03",
+   "author": "Rosa",
+   "text": "I'll bring mac and cheese"
+  },
+  {
+   "id": 3,
+   "ts": "2026-11-01T10:05",
+   "author": "Theo",
+   "text": "I'll bring the turkey 🦃"
+  },
+  {
+   "id": 4,
+   "ts": "2026-11-01T10:06",
+   "author": "Kai",
+   "text": "I paid $60 for drinks and plates, split 4 ways"
+  },
+  {
+   "id": 5,
+   "ts": "2026-11-01T10:07",
+   "author": "Rosa",
+   "text": "sent"
+  },
+  {
+   "id": 6,
+   "ts": "2026-11-02T19:20",
+   "author": "Mo",
+   "text": "$10 says theo's turkey is dry"
+  },
+  {
+   "id": 7,
+   "ts": "2026-11-02T19:21",
+   "author": "Theo",
+   "text": "you're on"
+  }
+ ],
+ "skipped_system_lines": 2,
+ "people": [
+  "Kai",
+  "Rosa",
+  "Theo",
+  "Mo"
+ ],
+ "first": "2026-11-01T10:01",
+ "last": "2026-11-02T19:21"
+}
